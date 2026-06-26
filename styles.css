@@ -1,0 +1,343 @@
+:root {
+  color-scheme: dark;
+  --bg: #121318;
+  --panel: #1c2027;
+  --panel-strong: #242a34;
+  --text: #f5f7fb;
+  --muted: #9da8b7;
+  --line: rgba(255, 255, 255, 0.1);
+  --green: #55f28a;
+  --cyan: #4fd4ff;
+  --pink: #ff5fa7;
+  --amber: #ffd166;
+  --danger: #ff5d5d;
+  --shadow: 0 24px 70px rgba(0, 0, 0, 0.38);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 18% 16%, rgba(79, 212, 255, 0.16), transparent 30%),
+    linear-gradient(145deg, #15151d 0%, #11141a 48%, #171517 100%);
+  color: var(--text);
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+button {
+  font: inherit;
+}
+
+.game-shell {
+  width: min(1120px, calc(100vw - 28px));
+  min-height: min(760px, calc(100vh - 28px));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 18px;
+  padding: 18px;
+}
+
+.stage,
+.side-panel {
+  border: 1px solid var(--line);
+  background: rgba(28, 32, 39, 0.9);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px);
+}
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: clamp(16px, 2.4vw, 26px);
+  border-radius: 8px;
+}
+
+.topbar,
+.score-row,
+.actions {
+  display: flex;
+  align-items: center;
+}
+
+.topbar {
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.eyebrow {
+  margin: 0 0 5px;
+  color: var(--cyan);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 4.4vw, 3.7rem);
+  line-height: 0.95;
+  letter-spacing: 0;
+}
+
+.icon-button,
+.pad-button {
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  background: var(--panel-strong);
+  color: var(--text);
+  cursor: pointer;
+  transition: transform 150ms ease, border-color 150ms ease, background 150ms ease;
+}
+
+.icon-button {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  font-size: 1.3rem;
+}
+
+.icon-button:hover,
+.pad-button:hover,
+.actions button:hover {
+  transform: translateY(-1px);
+  border-color: rgba(79, 212, 255, 0.6);
+}
+
+.score-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.meter {
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.meter span,
+.next-card span,
+.tips span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+
+.meter strong {
+  display: block;
+  margin-top: 3px;
+  font-size: clamp(1.3rem, 3vw, 2rem);
+}
+
+.board-wrap {
+  position: relative;
+  width: 100%;
+  max-width: min(55vh, 620px);
+  aspect-ratio: 1;
+  margin: auto;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(85, 242, 138, 0.34);
+  background: #0b0f13;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04), 0 0 44px rgba(85, 242, 138, 0.08);
+}
+
+#board {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: none;
+  place-items: center;
+  padding: 18px;
+  background: rgba(8, 11, 14, 0.42);
+}
+
+.overlay.is-visible {
+  display: grid;
+}
+
+.overlay-panel {
+  width: min(320px, 100%);
+  padding: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  background: rgba(28, 32, 39, 0.86);
+  text-align: center;
+}
+
+.overlay-panel strong {
+  display: block;
+  font-size: clamp(1.55rem, 5vw, 2.2rem);
+}
+
+.overlay-panel span {
+  display: block;
+  margin-top: 8px;
+  color: var(--muted);
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.actions button {
+  min-height: 46px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel-strong);
+  color: var(--text);
+  cursor: pointer;
+  font-weight: 800;
+  transition: transform 150ms ease, border-color 150ms ease, background 150ms ease;
+}
+
+.actions button:first-child {
+  background: linear-gradient(135deg, var(--green), var(--cyan));
+  color: #06100b;
+}
+
+.side-panel {
+  display: grid;
+  align-content: start;
+  gap: 18px;
+  padding: 18px;
+  border-radius: 8px;
+}
+
+.next-card {
+  display: grid;
+  place-items: center;
+  gap: 12px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+#foodPreview {
+  width: 92px;
+  height: 92px;
+}
+
+.pad {
+  width: min(220px, 100%);
+  aspect-ratio: 1;
+  justify-self: center;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.pad-button {
+  min-width: 0;
+  min-height: 0;
+  border-radius: 8px;
+  font-size: clamp(1rem, 4vw, 1.5rem);
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.pad-button:active,
+.actions button:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+.pad-button.up {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.pad-button.left {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.pad-button.right {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+.pad-button.down {
+  grid-column: 2;
+  grid-row: 3;
+}
+
+.tips {
+  display: grid;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.tips span {
+  padding: 10px 12px;
+  border-left: 3px solid var(--pink);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+@media (max-width: 860px) {
+  body {
+    display: block;
+  }
+
+  .game-shell {
+    width: 100%;
+    min-height: 100vh;
+    grid-template-columns: 1fr;
+    padding: 12px;
+  }
+
+  .side-panel {
+    grid-template-columns: 120px minmax(160px, 1fr);
+    align-items: center;
+  }
+
+  .next-card {
+    padding: 12px;
+  }
+
+  .tips {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .stage,
+  .side-panel {
+    padding: 12px;
+  }
+
+  .score-row,
+  .actions,
+  .tips {
+    grid-template-columns: 1fr;
+  }
+
+  .side-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .board-wrap {
+    max-width: 100%;
+  }
+}

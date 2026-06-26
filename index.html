@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>霓虹贪吃蛇</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23111318'/%3E%3Ccircle cx='45' cy='18' r='7' fill='%23ffd166'/%3E%3Cpath d='M15 43h12v-8h10v-8H21c-7 0-12 5-12 12s5 12 12 12h26v-8H15z' fill='%2355f28a'/%3E%3Ccircle cx='21' cy='39' r='2' fill='%2306100b'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="game-shell">
+    <section class="stage" aria-label="贪吃蛇游戏">
+      <div class="topbar">
+        <div>
+          <p class="eyebrow">Snake Arcade</p>
+          <h1>霓虹贪吃蛇</h1>
+        </div>
+        <button class="icon-button" id="muteButton" type="button" aria-label="开关音效" title="开关音效">
+          <span aria-hidden="true">♪</span>
+        </button>
+      </div>
+
+      <div class="score-row">
+        <div class="meter">
+          <span>分数</span>
+          <strong id="score">0</strong>
+        </div>
+        <div class="meter">
+          <span>最高</span>
+          <strong id="bestScore">0</strong>
+        </div>
+        <div class="meter">
+          <span>速度</span>
+          <strong id="speed">1x</strong>
+        </div>
+      </div>
+
+      <div class="board-wrap">
+        <canvas id="board" width="600" height="600" aria-label="游戏棋盘"></canvas>
+        <div class="overlay is-visible" id="overlay">
+          <div class="overlay-panel">
+            <strong id="overlayTitle">准备开始</strong>
+            <span id="overlayText">按空格或点击开始</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="startButton" type="button">开始</button>
+        <button id="pauseButton" type="button">暂停</button>
+        <button id="restartButton" type="button">重来</button>
+      </div>
+    </section>
+
+    <aside class="side-panel" aria-label="控制区">
+      <div class="next-card">
+        <span>下一颗能量</span>
+        <canvas id="foodPreview" width="92" height="92" aria-hidden="true"></canvas>
+      </div>
+
+      <div class="pad" aria-label="移动控制">
+        <button class="pad-button up" data-dir="up" type="button" aria-label="向上">▲</button>
+        <button class="pad-button left" data-dir="left" type="button" aria-label="向左">◀</button>
+        <button class="pad-button right" data-dir="right" type="button" aria-label="向右">▶</button>
+        <button class="pad-button down" data-dir="down" type="button" aria-label="向下">▼</button>
+      </div>
+
+      <div class="tips">
+        <span>方向键 / WASD</span>
+        <span>空格开始或暂停</span>
+        <span>越吃越快</span>
+      </div>
+    </aside>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
